@@ -85,7 +85,7 @@ The row then shows `✓ Improved · Claude Code · added task, constraints, stop
 
 ## 4. Install
 
-Install once per computer. A user-scope install covers every project on that computer.
+Install once per computer. A user-scope install covers every project on that computer. For cloud sessions at claude.ai/code, see Cloud sessions below.
 
 ### Step 1. Install the mod
 
@@ -106,6 +106,33 @@ claude plugin install prompt-master-band --marketplace alexeyv29/prompt-master
 Option C, in the Claude Code Desktop application, where `/plugin` does not run: click + next to the prompt box, then Plugins, then Add marketplace. Enter `alexeyv29/prompt-master`. Then click Add plugin and pick prompt-master-band.
 
 Antigravity with the Claude Code extension: install with option A or B first. The extension runs Claude Code with the same settings folder, so a user-scope install is expected to load there too. This path has not been tested yet. If the row does not appear in Antigravity, see Troubleshooting.
+
+### Cloud sessions at claude.ai/code
+
+Claude Code cloud sessions run in a fresh container each time. A plugin installed in one session is gone in the next. To get the mod into every cloud session, add an install script to the cloud environment. The environment then installs the mod each time a new session starts.
+
+1. Open any cloud session at https://claude.ai/code.
+2. Open the environment menu in the session's title bar, then click Edit on the environment your sessions use (for most people it is named Default).
+3. Paste this script into the Setup script field. If the field already has a script, add it at the end:
+
+   ```bash
+   if command -v claude >/dev/null 2>&1; then
+     claude plugin marketplace add alexeyv29/prompt-master \
+       && claude plugin install prompt-master-band@prompt-master --scope user \
+       || echo "prompt-master-band: install skipped"
+   fi
+   ```
+
+4. Save the environment.
+5. Start a new cloud session and send a first message, for example `Hi`.
+6. The row appears above the prompt box once the session has started.
+
+Notes:
+
+- The row appears only after your first message. A cloud session builds its container when you send that message; the script installs the mod, then Claude Code starts and draws the row. Use the row from your second prompt on.
+- The script never stops a session from starting. If the install fails, it prints `prompt-master-band: install skipped` and the session starts without the mod.
+- The script runs only when a new container is built. A session that resumes keeps what it had.
+- To stop installing the mod, delete the script from the Setup script field and save. Sessions already running keep the mod until they end.
 
 ### Step 2. Check that it works
 
@@ -183,6 +210,7 @@ claude plugin marketplace remove prompt-master
 | `Marketplace file not found` | Wrong repository name | Use exactly `alexeyv29/prompt-master` |
 | `Plugin "prompt-master-band" not found in marketplace` | Wrong mod name | Use exactly `prompt-master-band` |
 | The row does not appear | The session started before the install, the mod is disabled or ✕ hid it | Run `/reload-plugins`, check `claude plugin list`, type `/prompt-master-band` |
+| The row does not appear in a new cloud session | No message sent yet, or the environment has no setup script | Send a first message, then check the Setup script in the environment's settings (section 4, Cloud sessions) |
 | `/plugin` is not available | The Desktop application does not run it | Use option C, or option B from a shell |
 | `Type a draft in the prompt box first` | The prompt box is empty | Type a draft, then press Improve prompt |
 | `✗ Not changed · Rewrite failed (api-error)` | The model call failed, for example the service was busy | Wait a moment and press Try again. Your draft is unchanged |
