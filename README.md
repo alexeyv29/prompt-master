@@ -79,41 +79,13 @@ The row then shows `✓ Improved · Claude Code · added task, constraints, stop
 - Claude Code 2.1.337 or newer. The mod was built and tested on 2.1.337. Older versions may not load mods. Check your version with `claude --version` in a shell.
 - A Claude account signed in to Claude Code. Each press of Improve prompt is one model call and counts toward your usage.
 - Git installed on the computer.
-- Read access to this GitHub repository. It is private, so the owner must invite you and Git on your computer must hold a GitHub sign-in. Section 4, step 1 shows how.
+- Internet access to GitHub. The repository is public, so no GitHub account or sign-in is needed.
 
 ## 4. Install
 
 Install once per computer. A user-scope install covers every project on that computer.
 
-### Step 1. Give the computer access to the private repository
-
-Skip this step if the repository has been made public.
-
-1. The repository owner opens https://github.com/alexeyv29/prompt-master, goes to Settings, then Collaborators, then Add people. There the owner invites your GitHub account.
-2. You accept the invitation from the GitHub email or from https://github.com/notifications.
-3. Install the GitHub CLI on your computer:
-   - Windows, in PowerShell: `winget install --id GitHub.cli`
-   - macOS: `brew install gh`
-   - Linux: follow https://github.com/cli/cli#installation
-4. Close and reopen the shell, then sign in. Choose GitHub.com, HTTPS and "Login with a web browser" when asked:
-
-   ```
-   gh auth login
-   ```
-
-5. Let Git use that sign-in:
-
-   ```
-   gh auth setup-git
-   ```
-
-6. Check the access. This command must print one line that ends with `refs/heads/main`. An error means step 1 is not complete:
-
-   ```
-   git ls-remote https://github.com/alexeyv29/prompt-master main
-   ```
-
-### Step 2. Install the mod
+### Step 1. Install the mod
 
 Option A, in a Claude Code CLI session. Type this in the Claude Code prompt box:
 
@@ -133,7 +105,7 @@ Option C, in the Claude Code Desktop application, where `/plugin` does not run: 
 
 Antigravity with the Claude Code extension: install with option A or B first. The extension runs Claude Code with the same settings folder, so a user-scope install is expected to load there too. This path has not been tested yet. If the row does not appear in Antigravity, see Troubleshooting.
 
-### Step 3. Check that it works
+### Step 2. Check that it works
 
 1. Start a new Claude Code session, or run `/reload-plugins` in the current one.
 2. Run `/plugin list`, or `claude plugin list` in a shell. The list must include `prompt-master-band@prompt-master`.
@@ -205,7 +177,7 @@ claude plugin marketplace remove prompt-master
 
 | What you see | Cause | Fix |
 | --- | --- | --- |
-| The install stops with a GitHub or authentication error | The computer cannot read the private repository | Repeat section 4, step 1. Check that `git ls-remote` prints a line |
+| The install stops with a GitHub or network error | The computer cannot reach GitHub | Check that https://github.com/alexeyv29/prompt-master opens in a browser, then try again |
 | `Marketplace file not found` | Wrong repository name | Use exactly `alexeyv29/prompt-master` |
 | `Plugin "prompt-master-band" not found in marketplace` | Wrong mod name | Use exactly `prompt-master-band` |
 | The row does not appear | The session started before the install, the mod is disabled or ✕ hid it | Run `/reload-plugins`, check `claude plugin list`, type `/prompt-master-band` |
