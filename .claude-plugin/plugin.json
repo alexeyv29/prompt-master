@@ -1,0 +1,8 @@
+{
+  "name": "prompt-master-band",
+  "version": "0.1.0",
+  "description": "A row above the prompt box that rewrites your draft into an optimized prompt for the chosen AI tool, with Undo",
+  "author": { "name": "alexeyv29" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

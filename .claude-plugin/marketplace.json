@@ -1,0 +1,6 @@
+{
+  "name": "prompt-master",
+  "owner": { "name": "alexeyv29" },
+  "description": "Prompt Master band: rewrite your Claude Code draft into an optimized prompt for a chosen AI tool",
+  "plugins": [{ "name": "prompt-master-band", "source": "./" }]
+}
