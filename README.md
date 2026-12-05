@@ -38,6 +38,8 @@ When you press Improve prompt, the mod does the following:
 
 The mod never sends anything to the conversation. You read the new prompt, edit it if you want and press Enter yourself.
 
+The row appears in Claude Code sessions only: the Claude Code CLI, Code sessions in the Claude Desktop application and Antigravity with the Claude Code extension. Chat sessions in the Claude Desktop application do not show it.
+
 How it relates to the prompt-master skill:
 
 | | prompt-master skill | Prompt Master band (this mod) |
